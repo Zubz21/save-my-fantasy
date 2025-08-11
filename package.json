@@ -1,0 +1,54 @@
+{
+  "name": "dreamrealm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DreamRealm - Fantasy Football AI Assistant (Express + Vite/React)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "NODE_ENV=development tsx server/index.ts",
+    "build:client": "vite build",
+    "build:server": "esbuild server/index.ts --platform=node --format=cjs --bundle --outfile=dist/index.js --packages=external",
+    "build": "npm run build:client && npm run build:server",
+    "start": "NODE_ENV=production node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'lint not configured'"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "drizzle-orm": "^0.33.0",
+    "express": "^4.19.2",
+    "express-session": "^1.17.3",
+    "morgan": "^1.10.0",
+    "nanoid": "^5.0.7",
+    "openai": "^4.56.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "better-sqlite3": "^11.7.0",
+    "stripe": "^16.0.0",
+    "zod": "^3.23.8",
+    "cookie-parser": "^1.4.7"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/express": "^4.17.21",
+    "@types/express-session": "^1.17.10",
+    "@types/node": "^20.14.12",
+    "@types/passport-local": "^1.0.38",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "esbuild": "^0.23.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "tsx": "^4.17.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.3"
+  }
+}
